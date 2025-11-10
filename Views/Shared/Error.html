@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error - MetaClass</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site-enhanced.css" />
+</head>
+<body>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fas fa-triangle-exclamation"></i> Error</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-danger">An error occurred while processing your request.</h5>
+                    <p class="mb-2" id="requestIdRow" style="display:none;">
+                        <strong>Request ID:</strong> <code id="requestId"></code>
+                    </p>
+                    <p class="text-muted">If the problem persists, please contact support or try again later.</p>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <a href="../Home/Index.html" class="btn btn-secondary"><i class="fas fa-home"></i> Home</a>
+                    <button class="btn btn-metaclass-orange" onclick="window.history.back()"><i class="fas fa-arrow-left"></i> Go Back</button>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-4">
+                <h6 class="mb-2"><i class="fas fa-code"></i> Development Note</h6>
+                <p class="mb-0">
+                    This is a static error page. You can pass a request id via URL parameter <code>?rid=...</code> to display it.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const rid = new URLSearchParams(window.location.search).get('rid');
+        if (rid) {
+            document.getElementById('requestId').textContent = rid;
+            document.getElementById('requestIdRow').style.display = '';
+        }
+    })();
+</script>
+</body>
+</html>

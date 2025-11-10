@@ -1,0 +1,134 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MetaClass Booking System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site-enhanced.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg metaclass-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="../Dashboard/Index.html">
+                <span class="brand-text">METACLASS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Dashboard/Index.html">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Booking/Create.html">
+                            <i class="fas fa-plus-circle"></i> New Booking
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Booking/Index.html">
+                            <i class="fas fa-calendar-alt"></i> My Bookings
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-cog"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../Admin/Index.html"><i class="fas fa-tachometer-alt"></i> Admin Panel</a></li>
+                            <li><a class="dropdown-item" href="../Admin/Users.html"><i class="fas fa-users"></i> Manage Users</a></li>
+                            <li><a class="dropdown-item" href="../Admin/Classrooms.html"><i class="fas fa-door-open"></i> Classrooms</a></li>
+                            <li><a class="dropdown-item" href="../Admin/Equipment.html"><i class="fas fa-tools"></i> Equipment</a></li>
+                            <li><a class="dropdown-item" href="../Admin/Schedules.html"><i class="fas fa-calendar-week"></i> Schedules</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> Account
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#" id="themeToggle">
+                                    <i class="fas fa-moon"></i> Dark/Light Mode
+                                </a>
+                            </li>
+                            <li>
+                                <div class="dropdown-item">
+                                    <i class="fas fa-language"></i>
+                                    <select id="languageSelect" class="form-select form-select-sm d-inline-block w-auto ms-2">
+                                        <option value="en">English</option>
+                                        <option value="ru">Русский</option>
+                                        <option value="hy">Հայերեն</option>
+                                    </select>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../Account/ChangePassword.html"><i class="fas fa-key"></i> Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../Account/Login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" id="notificationBell">
+                            <i class="fas fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount" style="display:none;">
+                                0
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main">
+        <!-- Page content goes here (standalone pages no longer use server-side layout injection) -->
+    </main>
+
+    <footer class="metaclass-footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-white">&copy; <span id="footerYear"></span> - MetaClass University Booking System</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-white-50">Powered by MetaClass Technology</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Modal -->
+    <div class="modal fade" id="notificationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-metaclass-blue text-white">
+                    <h5 class="modal-title"><i class="fas fa-bell"></i> Notifications</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="notificationList">
+                    <p class="text-center text-muted">No notifications</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary" id="markAllRead">Mark All as Read</button>
+                    <button type="button" class="btn btn-sm btn-metaclass-blue" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="~/js/site.js"></script>
+    <script src="~/js/theme-language.js"></script>
+    <script src="~/js/notification.js"></script>
+    <script>
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
